@@ -1,8 +1,18 @@
 {
-  "updated": "29 Nov 2026, 15:05 UTC",
-  "count": 2,
+  "updated": "30 Nov 2026, 18:25 UTC",
+  "count": 3,
   "source_credit": "swift.com + industry feeds",
   "articles": [
+    {
+      "title": "Anthropic Prepares Post-Quantum Encryption Report as Dario Amodei Urges AI Guardrails",
+      "summary": "Anthropic plans to announce as soon as late Monday (Nov. 30) some findings around the security of post-quantum encryption, Reuters reported Monday, citing unnamed sources. There has been speculation f...",
+      "link": "https://www.pymnts.com/news/artificial-intelligence/2026/anthropic-prepares-post-quantum-encryption-report-dario-amodei-urges-ai-guardrails/",
+      "source": "PYMNTS",
+      "color": "#0d2145",
+      "tag": "SWIFT CSP",
+      "published": "2026-11-30T17:38:30Z",
+      "display_date": "30 Nov 2026"
+    },
     {
       "title": "Arabica Coffee Prices Hit Record on U.S., Colombia Tariff Spat",
       "summary": "Arabica coffee prices hit a record level, as traders digested the withdrawal of President Trump’s threats to impose tariffs and economic sanctions on Colombia.",
