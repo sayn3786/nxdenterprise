@@ -1,17 +1,17 @@
 {
-  "updated": "02 Dec 2026, 01:17 UTC",
+  "updated": "03 Dec 2026, 06:18 UTC",
   "count": 3,
   "source_credit": "swift.com + industry feeds",
   "articles": [
     {
-      "title": "Tokenized Deposits Give FinTechs a New Opening in Core Banking",
-      "summary": "A smaller bank can add tokenized deposits without replacing its core, but it still has to account for every dollar that moves on the blockchain. Corporate treasurers are driving early demand for token...",
-      "link": "https://www.pymnts.com/blockchain/2026/tokenized-deposits-give-fintechs-a-new-opening-in-core-banking/",
+      "title": "Federal Agencies Push Rapid Cybersecurity Upgrades Amid AI Advances",
+      "summary": "The National Security Agency (NSA) is advising the owners, operators and vendors of National Security Systems (NSS) to immediately transition to post-quantum cryptography, the agency said in a Wednesd...",
+      "link": "https://www.pymnts.com/cybersecurity/2026/federal-agencies-push-rapid-cybersecurity-upgrades-amid-rapid-ai-advances/",
       "source": "PYMNTS",
       "color": "#0d2145",
-      "tag": "Payments",
-      "published": "2026-12-01T21:27:06Z",
-      "display_date": "01 Dec 2026"
+      "tag": "SWIFT CSP",
+      "published": "2026-12-03T02:21:07Z",
+      "display_date": "03 Dec 2026"
     },
     {
       "title": "Arabica Coffee Prices Hit Record on U.S., Colombia Tariff Spat",
