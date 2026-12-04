@@ -1,18 +1,8 @@
 {
-  "updated": "03 Dec 2026, 06:18 UTC",
-  "count": 3,
+  "updated": "04 Dec 2026, 14:21 UTC",
+  "count": 2,
   "source_credit": "swift.com + industry feeds",
   "articles": [
-    {
-      "title": "Federal Agencies Push Rapid Cybersecurity Upgrades Amid AI Advances",
-      "summary": "The National Security Agency (NSA) is advising the owners, operators and vendors of National Security Systems (NSS) to immediately transition to post-quantum cryptography, the agency said in a Wednesd...",
-      "link": "https://www.pymnts.com/cybersecurity/2026/federal-agencies-push-rapid-cybersecurity-upgrades-amid-rapid-ai-advances/",
-      "source": "PYMNTS",
-      "color": "#0d2145",
-      "tag": "SWIFT CSP",
-      "published": "2026-12-03T02:21:07Z",
-      "display_date": "03 Dec 2026"
-    },
     {
       "title": "Arabica Coffee Prices Hit Record on U.S., Colombia Tariff Spat",
       "summary": "Arabica coffee prices hit a record level, as traders digested the withdrawal of President Trump’s threats to impose tariffs and economic sanctions on Colombia.",
