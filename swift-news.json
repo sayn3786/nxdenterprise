@@ -1,6 +1,6 @@
 {
-  "updated": "05 Dec 2026, 15:14 UTC",
-  "count": 4,
+  "updated": "06 Dec 2026, 15:16 UTC",
+  "count": 2,
   "source_credit": "swift.com + industry feeds",
   "articles": [
     {
@@ -22,26 +22,6 @@
       "tag": "SWIFT CSP",
       "published": "2026-12-04T22:18:16Z",
       "display_date": "04 Dec 2026"
-    },
-    {
-      "title": "Arabica Coffee Prices Hit Record on U.S., Colombia Tariff Spat",
-      "summary": "Arabica coffee prices hit a record level, as traders digested the withdrawal of President Trump’s threats to impose tariffs and economic sanctions on Colombia.",
-      "link": "https://www.wsj.com/articles/arabica-coffee-prices-hit-new-high-on-u-s-colombia-tariff-spat-582446fe?mod=rss_markets_main",
-      "source": "WSJ Markets",
-      "color": "#0d2145",
-      "tag": "Payments",
-      "published": "2025-01-27T12:20:00Z",
-      "display_date": "27 Jan 2025"
-    },
-    {
-      "title": "Russia's Crude Exports Fairly Stable Despite U.S. Sanctions, Goldman Says",
-      "summary": "Oil edged lower in early trade as Goldman Sachs said the latest round of U.S. sanctions against Russia haven’t had a significant impact on the country’s oil exports.",
-      "link": "https://www.wsj.com/articles/oil-futures-fall-after-trump-calls-for-tariffs-on-colombia-5b2a178c?mod=rss_markets_main",
-      "source": "WSJ Markets",
-      "color": "#0d2145",
-      "tag": "Sanctions",
-      "published": "2025-01-27T04:46:00Z",
-      "display_date": "27 Jan 2025"
     }
   ]
 }
