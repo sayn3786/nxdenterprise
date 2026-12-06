@@ -1,27 +1,41 @@
 #!/usr/bin/env python3
 """
 Fetches latest SWIFT Standards Releases + SWIFT news + payments industry RSS.
-Prioritises swift.com content. Falls back to industry RSS feeds.
+Includes Swift and industry RSS feeds; favours Swift on equal timestamps.
 Writes swift-news.json — committed daily by GitHub Actions.
 """
-import json, re, html, datetime, sys
-try:
-    import feedparser, requests
-    from dateutil import parser as dateparser
-except ImportError:
-    import subprocess
-    subprocess.run([sys.executable, '-m', 'pip', 'install',
-                    'requests', 'feedparser', 'python-dateutil', '-q'])
-    import feedparser, requests
-    from dateutil import parser as dateparser
+import datetime
+import html
+import json
+import re
+import sys
+from pathlib import Path
 
-KEYWORDS = [
-    'swift','iso 20022','mx migration','pacs','camt','gpi','cbdc',
-    'instant payment','rtgs','sanctions','aml','anti-money laundering',
-    'correspondent banking','cross-border payment','payment modernis',
-    'financial crime','kyc','csp','customer security','standards release',
-    'blockchain','dlt','tokenised','post-quantum','structured address',
-]
+from dateutil import parser as dateparser
+
+UTC = datetime.timezone.utc
+MAX_ARTICLE_AGE = datetime.timedelta(days=30)
+PAYMENTS_TOPIC = re.compile(
+    r'\b(?:iso[ -]20022|mx migration|pacs\.\d+|camt\.\d+|rtgs|'
+    r'correspondent bank(?:s|ing)?|(?:cross[- ]border|instant|faster|real[- ]time|'
+    r'retail|wholesale|digital) payments?|payments? (?:systems?|rails?|'
+    r'infrastructure|settlement|moderni[sz]\w*)|fednow|swift gpi|'
+    r'swift csp|swift standards|swift network)\b',
+    re.IGNORECASE,
+)
+# The lookahead lets standards ending with "+" match before punctuation.
+PLUS_TOPIC = re.compile(r'\b(?:cbpr|meps)\+(?!\w)', re.IGNORECASE)
+RELATED_TOPIC = re.compile(
+    r'\b(?:sanctions?|aml|anti[- ]money laundering|financial crime|kyc|cbdc|digital currenc(?:y|ies)|'
+    r'blockchain|dlt|tokeni[sz]\w*|post[- ]quantum|structured addresses?|'
+    r'standards releases?|swift)\b',
+    re.IGNORECASE,
+)
+FINANCIAL_CONTEXT = re.compile(
+    r'\b(?:payments?|central banks?|lenders?|financial institutions?|'
+    r'banking networks?|payment providers?|banking regulators?)\b',
+    re.IGNORECASE,
+)
 
 TAG_MAP = [
     (['iso 20022','pacs','camt','mx','mt migration','structured address',
@@ -52,8 +66,13 @@ SOURCES = [
 HDRS = {'User-Agent':'Mozilla/5.0 (compatible; NXD-NewsFetcher/1.0)'}
 
 def is_relevant(title, summary=''):
-    t = (title + ' ' + summary).lower()
-    return any(k in t for k in KEYWORDS)
+    text = f'{title} {summary}'
+    return bool(
+        PAYMENTS_TOPIC.search(text)
+        or PLUS_TOPIC.search(text)
+        or (RELATED_TOPIC.search(text) and FINANCIAL_CONTEXT.search(text))
+    )
+
 
 def get_tag(title):
     t = title.lower()
@@ -69,59 +88,79 @@ def clean(text, maxlen=200):
     return text[:maxlen] + ('...' if len(text) > maxlen else '')
 
 def parse_date(raw):
+    if not raw:
+        return None
     try:
-        dt = dateparser.parse(raw)
-        return dt.strftime('%Y-%m-%dT%H:%M:%SZ'), dt.strftime('%d %b %Y')
-    except Exception:
-        now = datetime.datetime.utcnow()
-        return now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'Recent'
+        # An incomplete date must not silently inherit today's year or day.
+        dt = dateparser.parse(raw, default=datetime.datetime(1900, 1, 1))
+        return (dt.replace(tzinfo=UTC) if dt.tzinfo is None else dt.astimezone(UTC))
+    except (TypeError, ValueError, OverflowError):
+        return None
 
-articles = []
-for src in SOURCES:
-    try:
-        r = requests.get(src['url'], headers=HDRS, timeout=12)
-        feed = feedparser.parse(r.content)
-        for entry in feed.entries[:25]:
-            title   = clean(entry.get('title',''))
-            summary = clean(entry.get('summary', entry.get('description','')))
-            link    = entry.get('link','')
-            pub_iso, pub_disp = parse_date(entry.get('published', entry.get('updated','')))
-            if title and is_relevant(title, summary):
+
+def build_feed(now, fetch_entries):
+    articles = []
+    for src in SOURCES:
+        try:
+            for entry in fetch_entries(src['url'])[:25]:
+                title = clean(entry.get('title', ''))
+                description = entry.get('summary', entry.get('description', ''))
+                link = entry.get('link', '')
+                published = parse_date(entry.get('published') or entry.get('updated'))
+                if published is None or not now - MAX_ARTICLE_AGE <= published <= now:
+                    continue
+                if not title or not is_relevant(title, clean(description, 1000)):
+                    continue
                 articles.append({
                     'title':        title,
-                    'summary':      summary,
+                    'summary':      clean(description),
                     'link':         link,
                     'source':       src['name'],
-                    'color':        '#07111f' if src['name']=='SWIFT' else '#0d2145',
+                    'color':        '#07111f' if src['name'] == 'SWIFT' else '#0d2145',
                     'tag':          get_tag(title),
-                    'published':    pub_iso,
-                    'display_date': pub_disp,
+                    'published':    published.strftime('%Y-%m-%dT%H:%M:%SZ'),
+                    'display_date': published.strftime('%d %b %Y'),
                     '_pri':         src['pri'],
                 })
-    except Exception as e:
-        print(f'  skip {src["name"]}: {e}', file=sys.stderr)
+        except Exception as e:
+            print(f'  skip {src["name"]}: {e}', file=sys.stderr)
 
-# Sort: primary source first, then by date
-articles.sort(key=lambda x: (x['_pri'], x['published']), reverse=False)
-articles.sort(key=lambda x: x['published'], reverse=True)
+    # Newest first; use source priority to break ties.
+    articles.sort(key=lambda article: article['_pri'])
+    articles.sort(key=lambda article: article['published'], reverse=True)
 
-# Deduplicate
-seen, unique = set(), []
-for a in articles:
-    key = a['title'][:55].lower()
-    if key not in seen:
-        seen.add(key)
-        a.pop('_pri', None)
-        unique.append(a)
-    if len(unique) >= 9:
-        break
+    seen, unique = set(), []
+    for article in articles:
+        key = article['title'][:55].lower()
+        if key not in seen:
+            seen.add(key)
+            article.pop('_pri')
+            unique.append(article)
+        if len(unique) >= 9:
+            break
+    return {
+        'updated': now.strftime('%d %b %Y, %H:%M UTC'),
+        'count': len(unique),
+        'source_credit': 'swift.com + industry feeds',
+        'articles': unique,
+    }
 
-out = {
-    'updated': datetime.datetime.utcnow().strftime('%d %b %Y, %H:%M UTC'),
-    'count':   len(unique),
-    'source_credit': 'swift.com + industry feeds',
-    'articles': unique,
-}
-with open('swift-news.json','w',encoding='utf-8') as f:
-    json.dump(out, f, indent=2, ensure_ascii=False)
-print(f'Wrote {len(unique)} articles.')
+
+def main():
+    import feedparser
+    import requests
+
+    def fetch_entries(url):
+        response = requests.get(url, headers=HDRS, timeout=12)
+        response.raise_for_status()
+        return feedparser.parse(response.content).entries
+
+    output = build_feed(datetime.datetime.now(UTC), fetch_entries)
+    Path('swift-news.json').write_text(
+        json.dumps(output, indent=2, ensure_ascii=False), encoding='utf-8'
+    )
+    print(f'Wrote {output["count"]} articles.')
+
+
+if __name__ == '__main__':
+    main()
