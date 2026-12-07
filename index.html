@@ -758,7 +758,7 @@
           <button class="cal-arrow" onclick="chgMonth(1)"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
         <div class="cal-grid" id="calGrid"></div>
-        <div style="margin-top:16px;margin-bottom:8px;font-size:.8rem;font-weight:600;color:var(--ink)">Available time slots <span style="color:var(--sub);font-weight:400">(GMT+8 SGT)</span></div>
+        <div style="margin-top:16px;margin-bottom:8px;font-size:.8rem;font-weight:600;color:var(--ink)">Preferred time slots <span style="color:var(--sub);font-weight:400">(GMT+8 SGT)</span></div>
         <div class="slots">
           <div class="slot" onclick="pickSlot(this)">09:00 AM</div>
           <div class="slot" onclick="pickSlot(this)">10:00 AM</div>
@@ -794,9 +794,10 @@
             <option>Custom / Bespoke</option>
           </select>
         </div>
-        <button class="btn btn-ink" style="width:100%;justify-content:center;padding:13px" onclick="confirmDemo()"><i class="fa-solid fa-calendar-check"></i> Confirm Demo Booking</button>
-        <div class="dconf" id="dConf">
-          <div style="font-size:1.1rem;margin-bottom:6px"><i class="fa-solid fa-circle-check"></i> <strong>Demo Confirmed</strong></div>
+        <button class="btn btn-ink" style="width:100%;justify-content:center;padding:13px" onclick="confirmDemo()"><i class="fa-solid fa-calendar-check"></i> Request Demo</button>
+        <p id="dError" role="alert" hidden style="margin:12px 0 0;font-size:.83rem;color:#991b1b">We couldn’t confirm that our team received your request. Try again or <a href="mailto:contact@nextdimensionenterprise.com">email us directly</a>.</p>
+        <div class="dconf" id="dConf" role="status">
+          <div style="font-size:1.1rem;margin-bottom:6px"><i class="fa-solid fa-circle-check"></i> <strong>Request Received</strong></div>
           <div id="dConfTxt" style="opacity:.9;font-size:.83rem"></div>
         </div>
       </div>
