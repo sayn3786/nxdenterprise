@@ -1,27 +1,17 @@
 {
-  "updated": "06 Dec 2026, 15:16 UTC",
-  "count": 2,
+  "updated": "07 Dec 2026, 18:31 UTC",
+  "count": 1,
   "source_credit": "swift.com + industry feeds",
   "articles": [
     {
-      "title": "FedNow’s Instant Cross-Border Payment Capabilities to Launch Jan. 4",
-      "summary": "The FedNow® Service’s new cross-border transaction capabilities will become available to participating financial institutions on Jan. 4, Federal Reserve Financial Services (FRFS) said in a Friday (Dec...",
-      "link": "https://www.pymnts.com/news/cross-border-payments/2026/fednows-instant-cross-border-payment-capabilities-to-launch-jan-4/",
+      "title": "UK Targets Mid-2028 for Permanent Tokenized Securities Rules",
+      "summary": "The Bank of England and the Financial Conduct Authority on Monday (Dec. 7) set a mid-2028 target for a permanent framework for issuing and settling tokenized securities. The central bank also committe...",
+      "link": "https://www.pymnts.com/blockchain/2026/uk-targets-mid-2028-for-permanent-tokenized-securities-rules/",
       "source": "PYMNTS",
       "color": "#0d2145",
-      "tag": "Instant Payments",
-      "published": "2026-12-05T00:55:56Z",
-      "display_date": "05 Dec 2026"
-    },
-    {
-      "title": "Bank of England Presses Lenders to Adopt Post-Quantum Cryptography Fast",
-      "summary": "The Bank of England told lenders Wednesday (Dec. 2) that they need to move to post-quantum cryptography as soon as possible, Reuters reported Friday (Dec. 4), citing unnamed sources. The central bank ...",
-      "link": "https://www.pymnts.com/cybersecurity/2026/bank-of-england-presses-lenders-adopt-post-quantum-cryptography-fast/",
-      "source": "PYMNTS",
-      "color": "#0d2145",
-      "tag": "SWIFT CSP",
-      "published": "2026-12-04T22:18:16Z",
-      "display_date": "04 Dec 2026"
+      "tag": "Payments",
+      "published": "2026-12-07T18:26:10Z",
+      "display_date": "07 Dec 2026"
     }
   ]
 }
