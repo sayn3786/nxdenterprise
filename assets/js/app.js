@@ -176,39 +176,30 @@ function pickDay(el,d){if(el.classList.contains('dis'))return;document.querySele
 function pickSlot(el){if(el.classList.contains('full'))return;document.querySelectorAll('.slot').forEach(s=>s.classList.remove('on'));el.classList.add('on')}
 renderCal();
 
-function confirmDemo(){
+async function confirmDemo(){
+  const btn=document.querySelector('[onclick="confirmDemo()"]');
+  if(btn.disabled)return;
+  const emailInput=document.getElementById('dEmail');
   const n=document.getElementById('dName').value.trim(),
         o=document.getElementById('dOrg').value.trim(),
-        e=document.getElementById('dEmail').value.trim(),
+        e=emailInput.value.trim(),
         sc=document.getElementById('dScope').value.trim(),
         sol=document.getElementById('dSol').value;
   const day=document.querySelector('.cd.sel'),slot=document.querySelector('.slot.on');
   if(!n||!o||!e){alert('Please fill in Name, Organisation and Email.');return}
+  if(!emailInput.reportValidity())return;
   if(!day||!slot){alert('Please select a date and time slot.');return}
-  if(!sc){alert('Please describe what you want to see in the demo — it helps us prepare.');return}
+  if(!sc){alert('Please describe what you want to see in the demo.');return}
 
-  const mo=document.getElementById('calLabel').textContent.split(' ')[0];
-  const dateStr=mo+' '+day.textContent;
+  const [month,year]=document.getElementById('calLabel').textContent.split(' ');
+  const dateStr=month+' '+day.textContent+', '+year;
   const slotTxt=slot.textContent;
-
-  const btn=document.querySelector('[onclick="confirmDemo()"]');
+  const error=document.getElementById('dError');
+  const info=document.getElementById('dConfTxt');
   const origLabel=btn.innerHTML;
+  error.hidden=true;
   btn.disabled=true;
-  btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Sending booking…';
-
-  function showConfirm(){
-    btn.innerHTML='<i class="fa-solid fa-circle-check"></i> Booking Confirmed';
-    btn.style.background='#059669';
-    document.getElementById('dConf').style.display='block';
-    document.getElementById('dConfTxt').textContent=
-      'Your '+sol+' demo is confirmed for '+dateStr+' at '+slotTxt+
-      ' (SGT). We\'ll prepare a tailored walkthrough covering: "'+
-      sc.substring(0,100)+(sc.length>100?'…':'')+
-      '". A confirmation email has been sent to '+e+'.';
-    addMsg('b','✅ Demo confirmed for '+n+' at '+o+' — '+sol+' on '+dateStr+
-      ' at '+slotTxt+' SGT. Confirmation sent to '+e+
-      '. Our team will follow up with a calendar invite. See you there.');
-  }
+  btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Sending request…';
 
   const params={
     to_name: n,
@@ -222,22 +213,34 @@ function confirmDemo(){
     scope: sc.substring(0,300),
     booked_at: new Date().toUTCString()
   };
+  const sendEmail=(data)=>emailjs.send('service_vr3q4ms','template_hsvgtwt',data);
 
-  emailjs.send('service_vr3q4ms','template_hsvgtwt',params)
-  .then(function(){
-    // Notify NXD team via contact@ with full client details
-    emailjs.send('service_vr3q4ms','template_hsvgtwt',Object.assign({},params,{
-      to_name: 'NXD Team',
-      email: 'contact@nextdimensionenterprise.com'
-    })).catch(function(err){console.warn('Team notify:',err);});
-    showConfirm();
-  })
-  .catch(function(err){
-    console.error('EmailJS error:',err);
-    btn.disabled=false;btn.innerHTML=origLabel;
-    alert('Booking noted — but the confirmation email had a hiccup. Please also email contact@nextdimensionenterprise.com directly to lock in your slot.');
-    showConfirm();
-  });
+  try{
+    await sendEmail({...params,to_name:'NXD Team',email:'contact@nextdimensionenterprise.com'});
+  }catch(err){
+    console.error('Demo request notification failed:',err);
+    btn.innerHTML=origLabel;
+    btn.disabled=false;
+    error.hidden=false;
+    return;
+  }
+
+  const received='We received your '+sol+' demo request for '+dateStr+' at '+slotTxt+
+    ' (SGT). The time is pending confirmation. Our team will follow up with a calendar invite.';
+  btn.innerHTML='<i class="fa-solid fa-circle-check"></i> Request Received';
+  btn.style.background='#059669';
+  document.getElementById('dConf').style.display='block';
+  info.textContent=received;
+  addMsg('b','✅ Demo request received. The requested time is pending team confirmation.');
+
+  try{
+    // EmailJS allows one send per second. Leave a gap before the acknowledgment.
+    await new Promise(resolve=>setTimeout(resolve,1100));
+    await sendEmail(params);
+  }catch(err){
+    console.warn('Demo acknowledgment failed:',err);
+    info.textContent=received+' We could not send your acknowledgment email, but you do not need to submit the request again.';
+  }
 }
 
 // ── CHAT ──
