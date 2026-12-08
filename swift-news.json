@@ -1,17 +1,17 @@
 {
-  "updated": "07 Dec 2026, 18:31 UTC",
+  "updated": "08 Dec 2026, 17:41 UTC",
   "count": 1,
   "source_credit": "swift.com + industry feeds",
   "articles": [
     {
-      "title": "UK Targets Mid-2028 for Permanent Tokenized Securities Rules",
-      "summary": "The Bank of England and the Financial Conduct Authority on Monday (Dec. 7) set a mid-2028 target for a permanent framework for issuing and settling tokenized securities. The central bank also committe...",
-      "link": "https://www.pymnts.com/blockchain/2026/uk-targets-mid-2028-for-permanent-tokenized-securities-rules/",
+      "title": "Hackers Hamstring State Department Payment System",
+      "summary": "The U.S. State Department was reportedly forced to shut down one of its payment systems following a hack. The department needed to employ a makeshift repair to process payments from U.S. embassies aft...",
+      "link": "https://www.pymnts.com/cybersecurity/2026/hackers-hamstring-state-department-payment-system/",
       "source": "PYMNTS",
       "color": "#0d2145",
       "tag": "Payments",
-      "published": "2026-12-07T18:26:10Z",
-      "display_date": "07 Dec 2026"
+      "published": "2026-12-08T11:40:51Z",
+      "display_date": "08 Dec 2026"
     }
   ]
 }
