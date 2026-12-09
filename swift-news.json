@@ -1,17 +1,6 @@
 {
-  "updated": "08 Dec 2026, 17:41 UTC",
-  "count": 1,
+  "updated": "09 Dec 2026, 19:59 UTC",
+  "count": 0,
   "source_credit": "swift.com + industry feeds",
-  "articles": [
-    {
-      "title": "Hackers Hamstring State Department Payment System",
-      "summary": "The U.S. State Department was reportedly forced to shut down one of its payment systems following a hack. The department needed to employ a makeshift repair to process payments from U.S. embassies aft...",
-      "link": "https://www.pymnts.com/cybersecurity/2026/hackers-hamstring-state-department-payment-system/",
-      "source": "PYMNTS",
-      "color": "#0d2145",
-      "tag": "Payments",
-      "published": "2026-12-08T11:40:51Z",
-      "display_date": "08 Dec 2026"
-    }
-  ]
+  "articles": []
 }
