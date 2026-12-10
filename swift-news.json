@@ -1,6 +1,17 @@
 {
-  "updated": "09 Dec 2026, 19:59 UTC",
-  "count": 0,
+  "updated": "10 Dec 2026, 21:58 UTC",
+  "count": 1,
   "source_credit": "swift.com + industry feeds",
-  "articles": []
+  "articles": [
+    {
+      "title": "What Happens to Businesses When Uncle Sam Can’t Pay?",
+      "summary": "For many B2B firms, the “safest customer” on their company’s balance sheet can be a government or nation-state. But the safest customer on the balance sheet isn’t always the safest customer in the cas...",
+      "link": "https://www.pymnts.com/news/b2b-payments/2026/what-happens-to-businesses-when-uncle-sam-cant-pay/",
+      "source": "PYMNTS",
+      "color": "#0d2145",
+      "tag": "Payments",
+      "published": "2026-12-10T20:45:57Z",
+      "display_date": "10 Dec 2026"
+    }
+  ]
 }
