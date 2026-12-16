@@ -1,6 +1,17 @@
 {
-  "updated": "16 Dec 2026, 01:55 UTC",
-  "count": 0,
+  "updated": "16 Dec 2026, 16:43 UTC",
+  "count": 1,
   "source_credit": "swift.com + industry feeds",
-  "articles": []
+  "articles": [
+    {
+      "title": "The Clearing House Looks Beyond Payment Speed in 2027",
+      "summary": "Watch more: What’s Next in Payments With The Clearing House’s Elena Casal As banks settle on their payments priorities for 2027, Elena Casal has one item she’d strike from the list: marketing instant ...",
+      "link": "https://www.pymnts.com/real-time-payments/2026/the-clearing-house-looks-beyond-payment-speed-in-2027/",
+      "source": "PYMNTS",
+      "color": "#0d2145",
+      "tag": "Payments",
+      "published": "2026-12-16T09:02:42Z",
+      "display_date": "16 Dec 2026"
+    }
+  ]
 }
