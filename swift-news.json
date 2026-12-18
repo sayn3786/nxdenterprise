@@ -1,6 +1,17 @@
 {
-  "updated": "17 Dec 2026, 12:24 UTC",
-  "count": 0,
+  "updated": "18 Dec 2026, 12:00 UTC",
+  "count": 1,
   "source_credit": "swift.com + industry feeds",
-  "articles": []
+  "articles": [
+    {
+      "title": "Corporate Cash Management Opens New Opportunities for Instant Payments",
+      "summary": "Watch more: Need to Know With The Clearing House’s Cheryl Gurz The ability to settle multimillion-dollar transactions outside traditional banking hours is changing the conversation between banks and t...",
+      "link": "https://www.pymnts.com/real-time-payments/2026/corporate-cash-management-opens-new-opportunities-for-instant-payments/",
+      "source": "PYMNTS",
+      "color": "#0d2145",
+      "tag": "Instant Payments",
+      "published": "2026-12-18T09:01:29Z",
+      "display_date": "18 Dec 2026"
+    }
+  ]
 }
