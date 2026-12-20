@@ -57,4 +57,3 @@ nxdenterprise/
 - GitHub Pages + GitHub Actions CI/CD
 
 ---
-**NXD Enterprise** · [ysantosh3786@gmail.com](mailto:ysantosh3786@gmail.com)
