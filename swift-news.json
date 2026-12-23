@@ -1,17 +1,6 @@
 {
-  "updated": "22 Dec 2026, 13:31 UTC",
-  "count": 1,
+  "updated": "23 Dec 2026, 13:08 UTC",
+  "count": 0,
   "source_credit": "swift.com + industry feeds",
-  "articles": [
-    {
-      "title": "Tokenized Deposits Are Only as Valuable as the Banks They Can Reach",
-      "summary": "Banks are giving money a technological makeover. But corporate America has little reason to celebrate if its newly digitized dollars can’t make it across the street. According to data shared in the PY...",
-      "link": "https://www.pymnts.com/news/banking/2026/tokenized-deposits-are-only-as-valuable-as-the-banks-they-can-reach/",
-      "source": "PYMNTS",
-      "color": "#0d2145",
-      "tag": "Payments",
-      "published": "2026-12-22T09:00:48Z",
-      "display_date": "22 Dec 2026"
-    }
-  ]
+  "articles": []
 }
