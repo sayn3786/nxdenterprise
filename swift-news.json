@@ -1,6 +1,17 @@
 {
-  "updated": "28 Dec 2026, 15:38 UTC",
-  "count": 0,
+  "updated": "29 Dec 2026, 14:35 UTC",
+  "count": 1,
   "source_credit": "swift.com + industry feeds",
-  "articles": []
+  "articles": [
+    {
+      "title": "Real-Time Payments Take Seconds, but Fraud Recovery Can Take Hours",
+      "summary": "As real-time payments gain traction, companies are finding better fraud controls can deliver a measurable operational advantage: They can catch more suspicious activity and resolve incidents faster, g...",
+      "link": "https://www.pymnts.com/cybersecurity/fraud-prevention/2026/real-time-payments-take-seconds-but-fraud-recovery-can-take-hours/",
+      "source": "PYMNTS",
+      "color": "#0d2145",
+      "tag": "Instant Payments",
+      "published": "2026-12-29T09:00:59Z",
+      "display_date": "29 Dec 2026"
+    }
+  ]
 }
