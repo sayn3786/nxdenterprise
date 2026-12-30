@@ -1,17 +1,17 @@
 {
-  "updated": "29 Dec 2026, 14:35 UTC",
+  "updated": "30 Dec 2026, 13:42 UTC",
   "count": 1,
   "source_credit": "swift.com + industry feeds",
   "articles": [
     {
-      "title": "Real-Time Payments Take Seconds, but Fraud Recovery Can Take Hours",
-      "summary": "As real-time payments gain traction, companies are finding better fraud controls can deliver a measurable operational advantage: They can catch more suspicious activity and resolve incidents faster, g...",
-      "link": "https://www.pymnts.com/cybersecurity/fraud-prevention/2026/real-time-payments-take-seconds-but-fraud-recovery-can-take-hours/",
+      "title": "Tokenized Deposits Get Boardroom Attention at 57% of Banks",
+      "summary": "Some of the most important technology behind the next generation of bank deposits may already process more than $2 trillion in payments every business day. That’s one of the findings of the latest PYM...",
+      "link": "https://www.pymnts.com/news/banking/2026/tokenized-deposits-get-boardroom-attention-at-57percent-of-banks/",
       "source": "PYMNTS",
       "color": "#0d2145",
-      "tag": "Instant Payments",
-      "published": "2026-12-29T09:00:59Z",
-      "display_date": "29 Dec 2026"
+      "tag": "Payments",
+      "published": "2026-12-30T09:00:51Z",
+      "display_date": "30 Dec 2026"
     }
   ]
 }
